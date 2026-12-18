@@ -1,0 +1,26 @@
+* { box-sizing: border-box; }
+body { min-height: 100vh; margin: 0; display: grid; place-items: center; background: #f2eee6; color: #20201e; font-family: Georgia, serif; }
+.game-shell { width: min(92vw, 520px); padding: 30px; }
+.title-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.eyebrow { margin: 0 0 5px; color: #b4472a; font: 700 .7rem Arial, sans-serif; letter-spacing: 2px; }
+h1 { margin: 0; font-size: clamp(2.2rem, 9vw, 3.6rem); font-weight: 500; }
+button { font: 700 .78rem Arial, sans-serif; cursor: pointer; }
+.reset { border: 1px solid #bbb3a5; border-radius: 4px; padding: 9px 12px; background: transparent; color: #554f46; }
+.reset:hover { background: #e4ded3; }
+.scoreboard { display: grid; grid-template-columns: 1fr 1fr 1fr; margin: 30px 0 22px; border-block: 1px solid #cfc7ba; }
+.scoreboard div { display: grid; gap: 4px; padding: 14px; text-align: center; font: 700 .63rem Arial, sans-serif; letter-spacing: 1px; }
+.scoreboard strong { font: 500 1.8rem Georgia, serif; }
+.player-x strong { color: #b4472a; }
+.player-o strong { color: #176c73; }
+.draws { border-inline: 1px solid #cfc7ba; color: #7b746a; }
+.status { min-height: 28px; margin: 0 0 16px; color: #5e574f; text-align: center; font-style: italic; }
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; aspect-ratio: 1; }
+.board button { border: 1px solid #d0c7b8; border-radius: 3px; background: #fffdf8; color: #20201e; font: 500 clamp(3rem, 15vw, 5rem) Georgia, serif; box-shadow: 0 5px 0 #d7cfc1; transition: transform .12s, background .2s; }
+.board button:not(:disabled):hover { transform: translateY(-2px); background: #fff; }
+.board button:active { transform: translateY(2px); box-shadow: 0 2px 0 #d7cfc1; }
+.board button.x { color: #b4472a; }
+.board button.o { color: #176c73; }
+.board button.winner { border-color: #db9d28; background: #fff0be; }
+.next-round { width: 100%; margin-top: 18px; border: 0; border-radius: 4px; padding: 15px; background: #20201e; color: #fff; font-size: .9rem; }
+.next-round:hover { background: #b4472a; }
+button:focus-visible { outline: 3px solid #db9d28; outline-offset: 3px; }

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Bloom</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="game-shell">
+        <header>
+            <div><p class="eyebrow">ARCADE 03</p><h1>Memory Bloom</h1></div>
+            <button id="newGame" type="button">New game</button>
+        </header>
+        <section class="stats" aria-label="Game statistics">
+            <span>Moves <strong id="moves">0</strong></span>
+            <span>Pairs <strong><b id="pairs">0</b>/8</strong></span>
+            <span>Time <strong id="time">00:00</strong></span>
+        </section>
+        <div class="board" id="board" aria-label="Memory cards"></div>
+        <section class="win-panel" id="winPanel" aria-live="polite" hidden>
+            <p>Garden complete</p><strong id="result"></strong>
+            <button id="playAgain" type="button">Play again</button>
+        </section>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

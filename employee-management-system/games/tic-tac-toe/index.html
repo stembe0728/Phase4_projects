@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grid Rival</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="game-shell">
+        <div class="title-row">
+            <div><p class="eyebrow">ARCADE 02</p><h1>Grid Rival</h1></div>
+            <button class="reset" id="resetButton" type="button">Reset score</button>
+        </div>
+
+        <section class="scoreboard" aria-label="Match score">
+            <div class="player player-x"><span>PLAYER X</span><strong id="scoreX">0</strong></div>
+            <div class="draws"><span>DRAWS</span><strong id="scoreDraws">0</strong></div>
+            <div class="player player-o"><span>PLAYER O</span><strong id="scoreO">0</strong></div>
+        </section>
+
+        <p class="status" id="status" aria-live="polite">Player X, make your move</p>
+        <div class="board" id="board" role="grid" aria-label="Tic-tac-toe board">
+            <button data-index="0" aria-label="Top left"></button><button data-index="1" aria-label="Top center"></button><button data-index="2" aria-label="Top right"></button>
+            <button data-index="3" aria-label="Middle left"></button><button data-index="4" aria-label="Center"></button><button data-index="5" aria-label="Middle right"></button>
+            <button data-index="6" aria-label="Bottom left"></button><button data-index="7" aria-label="Bottom center"></button><button data-index="8" aria-label="Bottom right"></button>
+        </div>
+        <button class="next-round" id="nextButton" type="button">Next round</button>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

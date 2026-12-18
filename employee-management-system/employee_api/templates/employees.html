@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16745b">
+  <title>People | Employee directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@500;600;650;700;750;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+  <style>
+    :root{--ink:#202a28;--muted:#75807b;--green:#16745b;--green-light:#e9f4ee;--border:#e4e9e5;--paper:#f8faf8;--danger:#ba443e;--coral:#df896a}
+    *{box-sizing:border-box;letter-spacing:0}body{margin:0;color:var(--ink);background:var(--paper);font:14px 'DM Sans',sans-serif}button,input,select{font:inherit}button,a,input,select{ -webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible{outline:3px solid #90cdb5;outline-offset:3px}input:focus,select:focus{outline:2px solid #a1cfb9;outline-offset:1px}svg{width:18px;height:18px;flex-shrink:0}h1,h2,h3,p{margin:0}h1,h2,h3,.brand,.metric-value{font-family:'Manrope',sans-serif}button{border:0} [hidden]{display:none!important}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:224px;background:white;border-right:1px solid var(--border);padding:36px 22px 24px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:800;padding:0 12px}.brand-mark{background:var(--green);color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:8px}.brand-mark svg{width:22px;height:22px}.nav-label{text-transform:uppercase;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:1.5px;margin:53px 12px 14px}.nav-link{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:6px;color:var(--muted);margin:4px 0;font-weight:550}.nav-link.active{background:var(--green-light);color:var(--green)}.nav-link:hover{background:#f0f5f1}.nav-link .arrow{margin-left:auto;width:14px}.sidebar-bottom{margin-top:auto;padding:45px 4px 0}.workspace-photo{width:100%;height:104px;object-fit:cover;border-radius:6px;filter:saturate(.6)}.workspace-name{font-weight:650;font-size:12px;margin:14px 0 6px}.storage{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px}.dot{width:6px;height:6px;background:#31a276;border-radius:50%;display:inline-block}
+    main{margin-left:224px;padding:0 48px 45px;max-width:1800px}.topbar{height:88px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted)}.crumb{display:flex;align-items:center;gap:12px}.crumb svg{width:13px}.crumb strong{font-weight:500;color:var(--ink)}.workspace-label{display:flex;align-items:center;gap:9px}.workspace-label .workspace-icon{width:28px;height:28px;background:#edf0eb;border-radius:50%;display:grid;place-items:center;color:var(--green)}.workspace-icon svg{width:14px}.heading-row{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:42px}.eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:var(--green);font-weight:700;margin-bottom:10px}h1{font-size:30px;font-weight:750;line-height:1.3}.subtitle{color:var(--muted);margin-top:9px;font-size:13px}.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:40px;padding:10px 16px;border:1px solid var(--border);border-radius:6px;background:white;font-weight:600;font-size:12px;white-space:nowrap}.btn:hover{background:#f0f4f0}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn.primary:hover{background:#105b47}.btn.danger{background:var(--danger);color:white;border-color:var(--danger)}.btn svg{width:16px;height:16px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:36px 0 36px;padding:23px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}.metric{padding:0 28px;border-right:1px solid var(--border)}.metric:first-child{padding-left:0}.metric:last-child{border:0}.metric-label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-bottom:13px}.metric-label svg{width:15px;height:15px}.metric-value{font-size:28px;font-weight:700;line-height:1.2}.metric small{font-size:11px;font-weight:400;font-family:'DM Sans',sans-serif;color:var(--muted);margin-left:8px}.metric:last-child .metric-label svg{color:var(--coral)}
+    .section-heading{display:flex;align-items:center;gap:10px;margin-bottom:20px}h2{font-size:16px;font-weight:750}.count{background:#eaf0e9;color:#586c5d;font-size:10px;padding:3px 7px;border-radius:4px;font-weight:650}.toolbar{display:flex;gap:10px;margin-bottom:20px}.search-wrap{position:relative;max-width:360px;flex:1}.search-wrap svg{position:absolute;left:13px;top:12px;color:#8b958f;width:16px}.search-wrap input{width:100%;height:40px;border:1px solid var(--border);background:white;border-radius:6px;padding:0 12px 0 39px;font-size:12px;color:var(--ink)}.filter{height:40px;border:1px solid var(--border);border-radius:6px;background:white;padding:0 28px 0 12px;font-size:12px;color:#56605a;max-width:200px}.toolbar-spacer{flex:1}.icon-btn{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;color:#7a857e;background:transparent;flex-shrink:0}.icon-btn:hover{color:var(--green);background:var(--green-light)}.icon-btn.delete:hover{color:var(--danger);background:#fcefed}.toolbar>.icon-btn{border:1px solid var(--border);background:white;width:40px;height:40px}.icon-btn svg{width:16px;height:16px}
+    .table-wrap{border:1px solid var(--border);border-radius:7px;overflow-x:auto;background:white}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}thead{background:#f2f5f0}th{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.65px;padding:15px 20px;color:#788378}td{padding:18px 20px;border-top:1px solid #edf0ec;font-size:12px}tbody tr:hover{background:#fcfdfb}th:last-child,td:last-child{text-align:right}.employee-cell{display:flex;align-items:center;gap:12px}.avatar{width:35px;height:35px;border-radius:50%;background:#eaf1e6;display:grid;place-items:center;color:#64815c;font-size:11px;font-weight:650;flex-shrink:0}.avatar.tone-1{background:#f8ece5;color:#ad7354}.avatar.tone-2{background:#e6eef7;color:#537f9a}.avatar.tone-3{background:#f1eafa;color:#8a71a3}.employee-name{font-weight:600;font-size:12px;max-width:240px;overflow:hidden;text-overflow:ellipsis}.employee-id{color:#8b958f;font-size:10px;margin-top:4px}.role{display:inline-block;background:#f2f4f1;border:1px solid #e8ece6;padding:4px 9px;border-radius:4px;font-size:11px;max-width:200px;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}.salary{font-variant-numeric:tabular-nums;font-weight:550}.actions{display:flex;justify-content:flex-end;gap:3px}.table-footer{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;padding:17px 0}.table-footer span:last-child{display:flex;align-items:center;gap:6px}.table-footer svg{width:12px;height:12px}.empty{text-align:center;padding:65px 20px;white-space:normal}.empty-icon{margin:0 auto 15px;width:50px;height:50px;background:var(--green-light);border-radius:50%;display:grid;place-items:center;color:var(--green)}.empty h3{font-size:16px;margin-bottom:18px}.empty .btn{font-size:12px}.error-banner{background:#fff1ef;border:1px solid #f0ccc5;color:#a84138;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;margin:20px 0;border-radius:6px;font-size:12px}.loading{color:var(--muted);text-align:center;padding:60px}
+    dialog{border:1px solid var(--border);border-radius:8px;padding:0;color:var(--ink);width:480px;max-width:calc(100% - 32px);max-height:90vh;overflow-y:auto;box-shadow:0 20px 100px #20352c25;background:white}dialog::backdrop{background:#172d2455;backdrop-filter:blur(3px)}.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:23px 26px;border-bottom:1px solid var(--border)}.dialog-head h2{font-size:19px}.dialog-body{padding:24px 26px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:8px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:600}.field input{width:100%;height:42px;border:1px solid #dce3db;border-radius:5px;padding:0 11px;background:white;color:var(--ink);font-size:13px}.field input:disabled{background:#f3f5f1;color:var(--muted)}.dialog-footer{display:flex;justify-content:flex-end;gap:9px;padding:18px 26px;border-top:1px solid var(--border);background:#fbfcfa}.form-error{font-size:12px;color:var(--danger);background:#fff2ef;border-radius:4px;padding:10px;margin-top:18px;overflow-wrap:anywhere}.detail-profile{display:flex;align-items:center;gap:15px;margin-bottom:25px}.detail-profile .avatar{width:55px;height:55px;font-size:18px}.detail-profile h3{font-size:19px;overflow-wrap:anywhere}.detail-profile p{color:var(--muted);margin-top:5px;font-size:12px}.detail-list{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0}.detail-list dt{color:var(--muted);font-size:11px;margin-bottom:7px}.detail-list dd{margin:0;font-size:14px;overflow-wrap:anywhere}.delete-copy{font-size:14px;line-height:1.8;overflow-wrap:anywhere}.toast{position:fixed;bottom:25px;left:calc(50% + 112px);transform:translateX(-50%);background:#203e31;color:white;padding:13px 20px;border-radius:6px;font-size:12px;box-shadow:0 6px 25px #20352c20;z-index:20;max-width:calc(100% - 32px)}.reveal{animation:appear .4s ease both}.metrics{animation-delay:.06s}.directory{animation-delay:.12s}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @media(min-width:1500px){main{padding-left:65px;padding-right:65px}}@media(max-width:1100px){main{padding:0 28px 30px}.sidebar{width:190px;padding-left:16px;padding-right:16px}main{margin-left:190px}td,th{padding-left:14px;padding-right:14px}.toast{left:calc(50% + 95px)}.filter{max-width:165px}.employee-name{max-width:170px}}
+    @media(max-width:760px){.sidebar{position:static;width:100%;height:auto;padding:16px 20px;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--border)}.brand{font-size:23px;padding:0}.brand-mark{width:30px;height:30px}.nav-label,.sidebar-bottom,.sidebar .nav-link.active{display:none}.sidebar nav{display:flex}.sidebar .nav-link{padding:8px;margin:0;font-size:11px}.sidebar .nav-link .arrow{display:none}main{margin:0;padding:0 20px 30px}.topbar{height:57px;font-size:10px}.workspace-label{font-size:10px}.heading-row{margin-top:28px;align-items:flex-start;gap:10px}h1{font-size:24px;max-width:210px}.eyebrow{font-size:9px}.heading-row .btn{min-height:36px;padding:9px 10px;font-size:11px;margin-top:20px}.heading-row .btn svg{width:14px}.subtitle{font-size:11px;line-height:1.6;max-width:210px}.metrics{margin:25px 0;padding:20px 0}.metric{padding:0 12px}.metric-label{font-size:10px;gap:4px;line-height:1.5;align-items:flex-start;min-height:28px;margin-bottom:6px}.metric-label svg{width:12px;height:12px;margin-top:2px}.metric-value{font-size:23px}.metric small{display:block;font-size:9px;margin:5px 0 0}.toolbar{flex-wrap:wrap;gap:8px}.search-wrap{flex:auto;max-width:none;width:calc(100% - 48px);order:0}.toolbar>.icon-btn{order:1}.filter{order:2;flex:1;max-width:none;min-width:0;font-size:11px}.toolbar-spacer{display:none}table{min-width:630px}td,th{padding-left:14px;padding-right:14px}.employee-name{max-width:160px}.table-footer{font-size:10px;line-height:1.6}.table-footer span:last-child{max-width:140px;text-align:right}.toast{left:50%}.dialog-head{padding:18px 20px}.dialog-body{padding:22px 20px}.dialog-footer{padding:16px 20px}.form-grid{gap:16px}.workspace-icon{display:none!important}}
+    @media(prefers-reduced-motion:reduce){.reveal{animation:none}*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="People home"><span class="brand-mark"><i data-lucide="users-round"></i></span>people.</a>
+    <nav aria-label="Main navigation">
+      <p class="nav-label">Workspace</p>
+      <a class="nav-link active" href="/" aria-current="page"><i data-lucide="contact-round"></i>Employees</a>
+      <a class="nav-link" href="/swagger/" target="_blank" rel="noopener"><i data-lucide="braces"></i>API reference<i class="arrow" data-lucide="arrow-up-right"></i></a>
+    </nav>
+    <div class="sidebar-bottom">
+      <img class="workspace-photo" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=440&q=80" alt="A bright shared office with plants and work tables" width="176" height="104">
+      <p class="workspace-name">Your workspace</p>
+      <p class="storage"><span class="dot"></span>In-memory storage</p>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar"><div class="crumb">Workspace<i data-lucide="chevron-right"></i><strong>Employees</strong></div><div class="workspace-label"><span class="workspace-icon"><i data-lucide="building-2"></i></span>People workspace</div></header>
+    <section class="heading-row reveal"><div><p class="eyebrow">People & organization</p><h1>Employee directory</h1><p class="subtitle">Good teams start with great people.</p></div><button class="btn primary" id="add-employee"><i data-lucide="plus"></i>Add employee</button></section>
+    <section class="metrics reveal" aria-label="Employee statistics">
+      <div class="metric"><p class="metric-label"><i data-lucide="users-round"></i>Total employees</p><p class="metric-value" id="total-employees">-</p></div>
+      <div class="metric"><p class="metric-label"><i data-lucide="briefcase-business"></i>Designations</p><p class="metric-value" id="total-roles">-</p></div>
+      <div class="metric"><p class="metric-label"><i data-lucide="wallet"></i>Average salary</p><p class="metric-value" id="average-salary">-</p></div>
+    </section>
+    <div class="error-banner" id="load-error" role="alert" hidden><span id="load-error-text"></span><button class="btn" id="retry">Retry</button></div>
+    <section class="directory reveal" aria-labelledby="directory-title">
+      <div class="section-heading"><h2 id="directory-title">All employees</h2><span class="count" id="employee-count">0</span></div>
+      <div class="toolbar">
+        <div class="search-wrap"><i data-lucide="search"></i><input id="search" type="search" placeholder="Search by name, ID, or designation" aria-label="Search employees"></div>
+        <select class="filter" id="role-filter" aria-label="Filter by designation"><option value="">All designations</option></select>
+        <div class="toolbar-spacer"></div>
+        <select class="filter" id="sort" aria-label="Sort employees"><option value="name">Name: A to Z</option><option value="id">ID: low to high</option><option value="salary">Salary: high to low</option></select>
+        <button class="icon-btn" id="refresh" title="Refresh employees" aria-label="Refresh employees"><i data-lucide="refresh-cw"></i></button>
+      </div>
+      <div class="table-wrap" aria-busy="true" id="table-wrap"><table><thead><tr><th scope="col">Employee</th><th scope="col">Designation</th><th scope="col">Age</th><th scope="col">Salary</th><th scope="col">Actions</th></tr></thead><tbody id="employee-rows"><tr><td colspan="5" class="loading">Loading employees...</td></tr></tbody></table></div>
+      <footer class="table-footer"><span id="showing">Loading employees...</span><span><i data-lucide="database"></i>Data resets on server restart</span></footer>
+    </section>
+  </main>
+  <dialog id="employee-dialog" aria-labelledby="form-title">
+    <form id="employee-form">
+      <div class="dialog-head"><h2 id="form-title">Add employee</h2><button class="icon-btn" type="button" data-close="employee-dialog" aria-label="Close employee form" title="Close"><i data-lucide="x"></i></button></div>
+      <div class="dialog-body"><div class="form-grid">
+        <div class="field"><label for="employee-id">Employee ID</label><input id="employee-id" name="id" type="number" min="1" max="9007199254740991" step="1" required></div>
+        <div class="field"><label for="employee-age">Age</label><input id="employee-age" name="age" type="number" min="1" max="120" step="1" required></div>
+        <div class="field full"><label for="employee-name">Full name</label><input id="employee-name" name="name" maxlength="120" autocomplete="name" required></div>
+        <div class="field full"><label for="employee-designation">Designation</label><input id="employee-designation" name="designation" maxlength="120" required></div>
+        <div class="field full"><label for="employee-salary">Salary</label><input id="employee-salary" name="salary" type="number" min="0" step="0.01" required></div>
+      </div><p id="form-error" class="form-error" role="alert" hidden></p></div>
+      <div class="dialog-footer"><button class="btn" type="button" data-close="employee-dialog">Cancel</button><button class="btn primary" id="save-employee" type="submit"><i data-lucide="check"></i><span>Save employee</span></button></div>
+    </form>
+  </dialog>
+  <dialog id="detail-dialog" aria-labelledby="detail-name"><div class="dialog-head"><h2>Employee details</h2><button class="icon-btn" data-close="detail-dialog" aria-label="Close details" title="Close"><i data-lucide="x"></i></button></div><div class="dialog-body"><div class="detail-profile"><span class="avatar" id="detail-avatar"></span><div><h3 id="detail-name"></h3><p id="detail-id"></p></div></div><dl class="detail-list"><div><dt>Designation</dt><dd id="detail-designation"></dd></div><div><dt>Age</dt><dd id="detail-age"></dd></div><div><dt>Salary</dt><dd id="detail-salary"></dd></div></dl><p id="detail-error" class="form-error" role="alert" hidden></p></div><div class="dialog-footer"><button class="btn" data-close="detail-dialog">Close</button><button class="btn primary" id="detail-edit"><i data-lucide="pencil"></i>Edit employee</button></div></dialog>
+  <dialog id="delete-dialog" aria-labelledby="delete-title"><div class="dialog-head"><h2 id="delete-title">Delete employee?</h2><button class="icon-btn" data-close="delete-dialog" aria-label="Close delete confirmation" title="Close"><i data-lucide="x"></i></button></div><div class="dialog-body"><p class="delete-copy">Remove <strong id="delete-name"></strong> from the directory? This action cannot be undone.</p><p id="delete-error" class="form-error" role="alert" hidden></p></div><div class="dialog-footer"><button class="btn" data-close="delete-dialog">Cancel</button><button class="btn danger" id="confirm-delete"><i data-lucide="trash-2"></i>Delete employee</button></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script>
+    const element = id => document.getElementById(id);
+    const number = new Intl.NumberFormat(undefined, {maximumFractionDigits: 2});
+    let employees = [];
+    let editingId = null;
+    let selectedEmployee = null;
+    let toastTimer;
+    let loading = false;
+    let mutating = false;
+    const icons = () => { if (window.lucide) window.lucide.createIcons(); };
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
+    const initials = name => String(name || '?').trim().split(/\s+/).slice(0, 2).map(part => part[0] || '').join('').toUpperCase();
+    const numeric = value => Number.isFinite(Number(value)) ? Number(value) : 0;
+    function showError(id, message) { element(id).textContent = message; element(id).hidden = !message; }
+    function toast(message) { clearTimeout(toastTimer); element('toast').textContent = message; element('toast').hidden = false; toastTimer = setTimeout(() => element('toast').hidden = true, 4000); }
+    async function api(path, method = 'GET', body) {
+      const response = await fetch(path, {method, headers: {'Content-Type': 'application/json'}, ...(body === undefined ? {} : {body: JSON.stringify(body)})});
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        throw new Error(data.error || `Request failed (${response.status}). Please try again.`);
+      }
+      return response.status === 204 ? null : response.json();
+    }
+    function render() {
+      const query = element('search').value.toLowerCase().trim();
+      const role = element('role-filter').value;
+      const sort = element('sort').value;
+      const filtered = employees.filter(employee => (!role || String(employee.designation) === role) && [employee.name, employee.id, employee.designation].some(value => String(value).toLowerCase().includes(query)));
+      filtered.sort((first, second) => sort === 'id' ? first.id - second.id : sort === 'salary' ? numeric(second.salary) - numeric(first.salary) : String(first.name).localeCompare(String(second.name)));
+      element('total-employees').textContent = number.format(employees.length);
+      element('total-roles').textContent = new Set(employees.map(employee => String(employee.designation))).size;
+      element('average-salary').textContent = number.format(employees.length ? employees.reduce((total, employee) => total + numeric(employee.salary), 0) / employees.length : 0);
+      element('employee-count').textContent = employees.length;
+      element('showing').textContent = `Showing ${filtered.length} of ${employees.length} employees`;
+      element('employee-rows').innerHTML = filtered.length ? filtered.map((employee, index) => `<tr data-id="${employee.id}"><td><div class="employee-cell"><span class="avatar tone-${index % 4}">${escapeHtml(initials(employee.name))}</span><div><div class="employee-name" title="${escapeHtml(employee.name)}">${escapeHtml(employee.name)}</div><div class="employee-id">EMP-${String(employee.id).padStart(3, '0')}</div></div></div></td><td><span class="role" title="${escapeHtml(employee.designation)}">${escapeHtml(employee.designation)}</span></td><td>${escapeHtml(employee.age)}</td><td class="salary">${escapeHtml(number.format(numeric(employee.salary)))}</td><td><div class="actions"><button class="icon-btn" data-action="view" title="View employee" aria-label="View ${escapeHtml(employee.name)}"><i data-lucide="eye"></i></button><button class="icon-btn" data-action="edit" title="Edit employee" aria-label="Edit ${escapeHtml(employee.name)}"><i data-lucide="pencil"></i></button><button class="icon-btn delete" data-action="delete" title="Delete employee" aria-label="Delete ${escapeHtml(employee.name)}"><i data-lucide="trash-2"></i></button></div></td></tr>`).join('') : `<tr><td colspan="5"><div class="empty"><div class="empty-icon"><i data-lucide="users-round"></i></div><h3>${employees.length ? 'No matching employees' : 'No employees yet'}</h3><button class="btn ${employees.length ? '' : 'primary'}" id="empty-action"><i data-lucide="${employees.length ? 'x' : 'plus'}"></i>${employees.length ? 'Clear filters' : 'Add employee'}</button></div></td></tr>`;
+      element('empty-action')?.addEventListener('click', () => { if (employees.length) { element('search').value = ''; element('role-filter').value = ''; render(); } else openForm(); });
+      icons();
+    }
+    async function loadEmployees() {
+      if (loading) return;
+      loading = true;
+      element('refresh').disabled = true;
+      element('table-wrap').setAttribute('aria-busy', 'true');
+      element('load-error').hidden = true;
+      try {
+        employees = await api('/employees/');
+        const previousRole = element('role-filter').value;
+        const roles = [...new Set(employees.map(employee => String(employee.designation)))].sort();
+        element('role-filter').replaceChildren(new Option('All designations', ''), ...roles.map(role => new Option(role, role)));
+        element('role-filter').value = roles.includes(previousRole) ? previousRole : '';
+        render();
+      } catch (error) {
+        element('load-error-text').textContent = error.message;
+        element('load-error').hidden = false;
+        if (!employees.length) { element('employee-rows').innerHTML = '<tr><td colspan="5" class="loading">Employees could not be loaded.</td></tr>'; element('showing').textContent = 'Connection unavailable'; }
+      } finally { loading = false; element('refresh').disabled = false; element('table-wrap').setAttribute('aria-busy', 'false'); }
+    }
+    function openForm(employee = null) {
+      editingId = employee ? employee.id : null;
+      element('employee-form').reset();
+      element('employee-id').disabled = Boolean(employee);
+      element('form-title').textContent = employee ? 'Edit employee' : 'Add employee';
+      showError('form-error', '');
+      if (employee) { for (const field of ['id', 'name', 'age', 'salary', 'designation']) element(`employee-${field}`).value = employee[field]; }
+      else element('employee-id').value = Math.max(0, ...employees.map(employee => employee.id)) + 1;
+      element('employee-dialog').showModal();
+      element(employee ? 'employee-name' : 'employee-id').focus();
+    }
+    element('employee-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      if (mutating) return;
+      const data = {id: Number(element('employee-id').value), name: element('employee-name').value.trim(), age: Number(element('employee-age').value), salary: Number(element('employee-salary').value), designation: element('employee-designation').value.trim()};
+      if (!data.name || !data.designation) { showError('form-error', 'Name and designation cannot be blank.'); return; }
+      mutating = true; element('save-employee').disabled = true; showError('form-error', '');
+      try {
+        await api(editingId === null ? '/employees/' : `/employees/${editingId}/`, editingId === null ? 'POST' : 'PUT', data);
+        element('employee-dialog').close(); toast(editingId === null ? 'Employee added successfully' : 'Employee updated successfully'); await loadEmployees();
+      } catch (error) { showError('form-error', error.message); }
+      finally { mutating = false; element('save-employee').disabled = false; }
+    });
+    element('employee-rows').addEventListener('click', async event => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+      const employee = employees.find(employee => employee.id === Number(button.closest('tr').dataset.id));
+      if (!employee) return;
+      if (button.dataset.action === 'edit') { openForm(employee); return; }
+      if (button.dataset.action === 'delete') {
+        selectedEmployee = employee; element('delete-name').textContent = employee.name; showError('delete-error', ''); element('delete-dialog').showModal(); return;
+      }
+      button.disabled = true;
+      try {
+        selectedEmployee = await api(`/employees/${employee.id}/`);
+        element('detail-name').textContent = selectedEmployee.name;
+        element('detail-avatar').textContent = initials(selectedEmployee.name);
+        element('detail-id').textContent = `EMP-${String(selectedEmployee.id).padStart(3, '0')}`;
+        for (const field of ['designation', 'age', 'salary']) element(`detail-${field}`).textContent = field === 'salary' ? number.format(numeric(selectedEmployee[field])) : selectedEmployee[field];
+        element('detail-dialog').showModal();
+      } catch (error) { toast(error.message); }
+      finally { button.disabled = false; }
+    });
+    element('confirm-delete').addEventListener('click', async () => {
+      if (mutating || !selectedEmployee) return;
+      mutating = true; element('confirm-delete').disabled = true; showError('delete-error', '');
+      try { await api(`/employees/${selectedEmployee.id}/`, 'DELETE'); element('delete-dialog').close(); toast('Employee deleted'); await loadEmployees(); }
+      catch (error) { showError('delete-error', error.message); }
+      finally { mutating = false; element('confirm-delete').disabled = false; }
+    });
+    element('detail-edit').addEventListener('click', () => { element('detail-dialog').close(); openForm(selectedEmployee); });
+    document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => { if (!mutating) element(button.dataset.close).close(); }));
+    document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('cancel', event => { if (mutating) event.preventDefault(); }));
+    element('add-employee').addEventListener('click', () => openForm());
+    element('search').addEventListener('input', render);
+    element('role-filter').addEventListener('change', render);
+    element('sort').addEventListener('change', render);
+    element('refresh').addEventListener('click', loadEmployees);
+    element('retry').addEventListener('click', loadEmployees);
+    window.addEventListener('load', icons);
+    loadEmployees();
+  </script>
+</body>
+</html>

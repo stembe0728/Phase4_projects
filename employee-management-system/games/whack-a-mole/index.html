@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garden Dash</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="game-shell">
+        <header>
+            <div><p class="eyebrow">ARCADE 05</p><h1>Garden Dash</h1></div>
+            <button id="startButton" type="button">Start round</button>
+        </header>
+        <section class="dashboard" aria-label="Round status">
+            <span><small>Score</small><strong id="score">0</strong></span>
+            <span><small>Time</small><strong id="time">30</strong></span>
+            <span><small>Best</small><strong id="best">0</strong></span>
+            <span class="streak"><small>Streak</small><strong id="streak">×0</strong></span>
+        </section>
+        <p class="instruction" id="status">Tap the moles. Build a streak for bonus points.</p>
+        <div class="field" id="field" aria-label="Whack-a-mole garden">
+            <button class="hole" type="button" aria-label="Garden hole 1"><span class="mole"><i class="eyes"></i><i class="snout"></i></span></button>
+            <button class="hole" type="button" aria-label="Garden hole 2"><span class="mole"><i class="eyes"></i><i class="snout"></i></span></button>
+            <button class="hole" type="button" aria-label="Garden hole 3"><span class="mole"><i class="eyes"></i><i class="snout"></i></span></button>
+            <button class="hole" type="button" aria-label="Garden hole 4"><span class="mole"><i class="eyes"></i><i class="snout"></i></span></button>
+            <button class="hole" type="button" aria-label="Garden hole 5"><span class="mole"><i class="eyes"></i><i class="snout"></i></span></button>
+            <button class="hole" type="button" aria-label="Garden hole 6"><span class="mole"><i class="eyes"></i><i class="snout"></i></span></button>
+            <button class="hole" type="button" aria-label="Garden hole 7"><span class="mole"><i class="eyes"></i><i class="snout"></i></span></button>
+            <button class="hole" type="button" aria-label="Garden hole 8"><span class="mole"><i class="eyes"></i><i class="snout"></i></span></button>
+            <button class="hole" type="button" aria-label="Garden hole 9"><span class="mole"><i class="eyes"></i><i class="snout"></i></span></button>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
